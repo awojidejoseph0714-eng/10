@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>+10% Price Calculator</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+        .calculator-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 300px;
+            text-align: center;
+        }
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result-area {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .final-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-card">
+    <h2>Add 10% Markup</h2>
+    
+    <label for="priceInput">Enter Original Price:</label>
+    <input type="number" id="priceInput" placeholder="e.g., 100" step="0.01">
+    
+    <button onclick="calculatePrice()">Calculate</button>
+    
+    <div class="result-area" id="resultBox" style="display:none;">
+        <p>New Price (+10%):</p>
+        <div class="final-price" id="outputPrice">0.00</div>
+    </div>
+</div>
+
+<script>
+    function calculatePrice() {
+        const inputElement = document.getElementById('priceInput');
+        const price = parseFloat(inputElement.value);
+        
+        if (isNaN(price)) {
+            alert("Please enter a valid number first.");
+            return;
+        }
+
+        // LOGIC CHANGED: Multiplied by 1.10 for 10%
+        const newPrice = price * 1.10;
+
+        const outputElement = document.getElementById('outputPrice');
+        const resultBox = document.getElementById('resultBox');
+        
+        outputElement.innerText = newPrice.toFixed(2); 
+        resultBox.style.display = 'block';
+    }
+
+    document.getElementById("priceInput").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            calculatePrice();
+        }
+    });
+</script>
+
+</body>
+</html>
